@@ -1,0 +1,117 @@
+{
+  "id": "2026-12-03",
+  "topics": [
+    "Space",
+    "Wild animals"
+  ],
+  "cards": [
+    {
+      "id": "venus",
+      "topic": "Space",
+      "title": "Venus",
+      "hook": "On Venus, one spin takes longer than one whole trip around the Sun.",
+      "more": "Venus needs 243 Earth days to rotate once but only 224.7 to orbit. It also spins backwards compared with most planets.",
+      "evidence": [
+        "Venusian sidereal day, 243 Earth days, lasts longer than a Venusian year, 224.7 Earth days",
+        "Venus has retrograde rotation"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Venus_from_Mariner_10.jpg/960px-Venus_from_Mariner_10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Venus"
+    },
+    {
+      "id": "greenland-shark",
+      "topic": "Wild animals",
+      "title": "Greenland shark",
+      "hook": "This shark doesn't grow up until it's about 150 years old.",
+      "more": "Greenland sharks have the longest known lifespan of any vertebrate, at least 272 years by one estimate. Pregnancy is estimated to last 8 to 18 years.",
+      "evidence": [
+        "They reach sexual maturity around 150 years of age",
+        "Greenland sharks have the longest lifespan of any known vertebrate",
+        "estimated gestation period of 8 to 18 years"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Somniosus_microcephalus_okeanos.jpg/960px-Somniosus_microcephalus_okeanos.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Greenland_shark"
+    },
+    {
+      "id": "neutron-star",
+      "topic": "Space",
+      "title": "Neutron star",
+      "hook": "A matchbox of this star would weigh about 3 billion tonnes.",
+      "more": "Neutron stars are what is left when a star's core collapses. That matchbox weighs as much as a cube of Earth about 800 meters on each side.",
+      "evidence": [
+        "a normal-sized matchbox containing neutron-star material would have a weight of approximately 3 billion tonnes",
+        "cube with edges of about 800 meters"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Moving_heart_of_the_Crab_Nebula.jpg/960px-Moving_heart_of_the_Crab_Nebula.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Neutron_star"
+    },
+    {
+      "id": "mantis-shrimp",
+      "topic": "Wild animals",
+      "title": "Mantis shrimp",
+      "hook": "One punch from this shrimp hits its prey twice.",
+      "more": "It strikes so fast that bubbles form in the water. When they collapse, they deliver a second blow, and the shock wave can stun or kill even if the punch misses.",
+      "evidence": [
+        "the prey is hit twice by a single strike",
+        "Even if the initial strike misses the prey, the resulting shock wave can be enough to stun or kill"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/OdontodactylusScyllarus2.jpg/960px-OdontodactylusScyllarus2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Mantis_shrimp"
+    },
+    {
+      "id": "olympus-mons",
+      "topic": "Space",
+      "title": "Olympus Mons",
+      "hook": "Stand near the top of Mars's biggest volcano and you couldn't tell you were on a mountain.",
+      "more": "Olympus Mons is about 2.5 times as high as Everest is above sea level. It is so wide that its slope runs past the horizon, only about 3 km away.",
+      "evidence": [
+        "about 2.5 times the elevation of Mount Everest above sea level",
+        "an observer near the summit would be unaware of standing on a very high mountain"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Olympus_Mons_-_ESA_Mars_Express_-_Flickr_-_Andrea_Luck.png/960px-Olympus_Mons_-_ESA_Mars_Express_-_Flickr_-_Andrea_Luck.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Olympus_Mons"
+    },
+    {
+      "id": "tardigrade",
+      "topic": "Wild animals",
+      "title": "Tardigrade",
+      "hook": "An animal about half a millimetre long has survived being exposed to outer space.",
+      "more": "In a 2007 mission, dried-out tardigrades spent 10 days exposed to space. The vacuum alone had no significant effect, but adding ultraviolet light killed many.",
+      "evidence": [
+        "Tardigrades are usually about 0.5 mm",
+        "They have survived exposure to outer space",
+        "Vacuum exposure alone had no significant effect"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/SEM_image_of_Milnesium_tardigradum_in_active_state_-_journal.pone.0045682.g001-2_%28white_background%29.png/960px-SEM_image_of_Milnesium_tardigradum_in_active_state_-_journal.pone.0045682.g001-2_%28white_background%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Tardigrade"
+    },
+    {
+      "id": "voyager-1",
+      "topic": "Space",
+      "title": "Voyager 1",
+      "hook": "A machine launched in 1977 is now a full light-day away from us.",
+      "more": "On November 18, 2026, Voyager 1 became the first spacecraft to be one light-day from Earth, about 25.9 billion km. It carries a gold-plated record in case anyone finds it.",
+      "evidence": [
+        "Voyager 1 became the first spacecraft to reach a distance of one light-day",
+        "Both Voyager space probes carry a gold-plated audio-visual disc",
+        "1977"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Voyager_spacecraft_model.png/960px-Voyager_spacecraft_model.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Voyager_1"
+    },
+    {
+      "id": "octopus",
+      "topic": "Wild animals",
+      "title": "Octopus",
+      "hook": "Even big octopuses can squeeze through a hole about an inch wide.",
+      "more": "Most of an octopus is soft tissue. Its mouth does have a hard part: a sharp beak.",
+      "evidence": [
+        "even the larger species can pass through a gap little more than 2.5 cm (1 in) in diameter",
+        "sharp chitinous beak",
+        "Most of the body is made of soft tissue"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/960px-Octopus2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "url": "https://en.wikipedia.org/wiki/Octopus"
+    }
+  ]
+}

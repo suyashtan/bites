@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'Bites',
         short_name: 'Bites',
-        description: 'Swipe through quick learning bites from Wikipedia, with a weekly offline deck.',
+        description: 'A weekly deck of surprising facts to swipe through, even offline.',
         theme_color: INK,
         background_color: INK,
         display: 'standalone',
@@ -30,7 +30,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // App shell only. Wikipedia responses are deliberately NOT cached here: the saved weekly deck is the offline store.
+        // App shell only. The deck file is deliberately NOT precached: the app fetches it fresh and saves it itself.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         navigateFallback: `${BASE}index.html`,
       },

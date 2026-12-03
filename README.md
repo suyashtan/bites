@@ -1,8 +1,7 @@
 # Bites
 
-Short-form learning cards from Wikipedia, in a swipe-up feed. Every Friday evening you plan your week: pick
-topics, and Bites downloads a deck of cards **with images** to your device so it works offline. When the deck runs
-out, the feed keeps going live on the same topics.
+A weekly deck of fun-fact cards in a swipe-up feed. Each card shows a short hook; tap it for the explanation and the
+source. The deck and its images are saved on your device, so it works offline.
 
 Made for one person's iPhone. React + Vite, animations from [React Bits](https://reactbits.dev), installable as a PWA.
 
@@ -10,20 +9,27 @@ Made for one person's iPhone. React + Vite, animations from [React Bits](https:/
 
 ```
 npm install
-npm run dev        # http://localhost:5173/bites/
+npm run dev          # http://localhost:5173/bites/
 npm test
 npm run build && npm run preview   # production build + service worker at http://localhost:4173/bites/
 ```
+
+## Make next week's deck
+
+1. Open a Claude Code session in this folder and name your topics (default 40 cards).
+2. Claude writes `public/decks/current.json` with a **new `id`** (the date). Without a new id, phones keep the old deck.
+3. `npm run check-deck` confirms every source sentence is in its Wikipedia article and every image loads.
+4. Pushing to `main` publishes it. The app picks it up the next time you open it.
+
+Card fields: `id, topic, title` (exact article title), `hook` (max 140 characters), `more`, `evidence` (sentences copied
+from the article), `image`, `url`.
 
 ## Install on iPhone
 
 1. Open the site in **Safari**.
 2. Share, then **Add to Home Screen**.
-3. Open Bites **from the Home Screen icon**, then tap Plan and build your week's deck there.
-
-On iOS the installed app has its own storage, separate from Safari. A deck built in a Safari tab will not show up in
-the installed app, so always plan from the Home Screen icon. Deleting the icon deletes the saved deck.
+3. Open Bites from the Home Screen icon while online, so it can save the week's cards.
 
 ## How it's built
 
-See `ARCHITECTURE.md`. Content is Wikipedia text and thumbnails (CC BY-SA); every card links to its article.
+See `ARCHITECTURE.md`. Facts and images come from Wikipedia (text CC BY-SA); every card links to its article.
