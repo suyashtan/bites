@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import Background from './components/Background.jsx';
 import Feed from './components/Feed.jsx';
+import SaveStatus from './components/SaveStatus.jsx';
 import { useDeck } from './hooks/useDeck.js';
 import { colorsFor, DEFAULT_COLORS } from './lib/topics.js';
 
 export default function App() {
-  const { deck, error, isSyncing, sync } = useDeck();
+  const { deck, error, isSyncing, images, sync } = useDeck();
   const [hud, setHud] = useState({ topic: null, label: '' });
 
   if (deck === undefined) return <div className="boot" role="status" aria-label="Loading" />;
@@ -17,6 +18,7 @@ export default function App() {
         <header className="topbar">
           <span className="brand">Bites</span>
           <span className="hud">{deck && hud.label}</span>
+          {deck && <SaveStatus images={images} />}
         </header>
 
         {deck ? <Feed key={deck.id} deck={deck} onActiveChange={setHud} /> : (

@@ -20,6 +20,8 @@
 .brand { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; }
 .hud { flex: 1; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+.save-status { font-size: 0.75rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 /* ---------- buttons ---------- */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   border: 0; border-radius: 999px; padding: 12px 22px; background: var(--accent); color: var(--accent-ink); font-weight: 700;

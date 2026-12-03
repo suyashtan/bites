@@ -1,20 +1,24 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Card from './Card.jsx';
 import { loadDeckPos, saveDeckPos } from '../lib/store.js';
 
 const NEAR = 2; // cards either side of the active one that get real content
 
-export default function Feed({ deck, onActiveChange }) {
+// memo: the save counter in the top bar updates hundreds of times and must not re-render every card.
+export default memo(Feed);
+
+function Feed({ deck, onActiveChange }) {
   const total = deck.cards.length; // index `total` is the end card
   const [active, setActive] = useState(() => Math.min(loadDeckPos(deck.id), total));
   const [openIndex, setOpenIndex] = useState(null);
   const feedRef = useRef(null);
   const frame = useRef(0);
 
-  // Resume where the user stopped, before the first paint so the first card doesn't flash.
+  // Resume where the user stopped, before the first paint. Also when cards are added: scroll snap would
+  // otherwise follow the end card down, instead of showing the first new card in its place.
   useLayoutEffect(() => {
     feedRef.current.scrollTop = active * feedRef.current.clientHeight;
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- mount only
+  }, [total]); // eslint-disable-line react-hooks/exhaustive-deps -- not on every scroll
 
   // Cheaper than an observer per card: one scroll handler, one rAF, derive the active index.
   function handleScroll(event) {

@@ -1,6 +1,7 @@
-// The weekly hand-written deck: validate it, download its images, keep the saved copy when anything goes wrong.
+// The weekly hand-written deck: fetch and validate it, keep the saved copy when anything goes wrong.
+import { download } from './download.js';
+
 export const MAX_HOOK = 140;
-const IMAGE_CONCURRENCY = 4;
 const TEXT_FIELDS = ['id', 'topic', 'title', 'hook', 'more'];
 const LINK_FIELDS = ['image', 'url'];
 
@@ -23,48 +24,23 @@ export function parseDeck(data) {
   return data;
 }
 
-// Fills card.blob where it is missing. A failed image leaves null; the card then uses the remote URL.
-async function withImages(cards, fetchImage) {
-  const out = cards.map((card) => ({ ...card, blob: card.blob ?? null }));
-  const queue = out.filter((card) => !card.blob);
-  async function worker() {
-    for (let card = queue.shift(); card; card = queue.shift()) {
-      try { card.blob = await fetchImage(card.image); }
-      catch (err) { console.warn(`Bites: image not saved for ${card.title}`, err); }
-    }
-  }
-  await Promise.all(Array.from({ length: IMAGE_CONCURRENCY }, worker));
-  return out;
-}
-
-async function download(url) {
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`Download failed (${res.status})`);
-  return res;
-}
-
 const defaultDeps = {
   fetchDeck: async () => (await download(`${import.meta.env.BASE_URL}decks/current.json`)).json(),
-  fetchImage: async (url) => (await download(url)).blob(),
   save: async () => {},
 };
 
-// Returns `saved` itself when nothing changed, so callers can compare by identity.
+// Returns `saved` itself when nothing changed, so callers can compare by identity. Images are
+// downloaded separately (images.js) so the cards can show straight away.
 export async function syncDeck(saved, deps = {}) {
   const d = { ...defaultDeps, ...deps };
   let next;
   try { next = parseDeck(await d.fetchDeck()); }
   catch (err) { return { deck: saved, error: err.message }; }
 
-  const isSame = saved?.id === next.id;
-  if (isSame && saved.cards.every((c) => c.blob)) return { deck: saved, error: null };
+  const deck = { id: next.id, topics: next.topics ?? [], cards: next.cards };
+  // Compare content, not only the id: cards can be added to a week that is already on the phone.
+  if (saved?.id === deck.id && JSON.stringify(saved.cards) === JSON.stringify(deck.cards)) return { deck: saved, error: null };
 
-  const cards = await withImages(isSame ? saved.cards : next.cards, d.fetchImage);
-  // Same deck and no image recovered: nothing to save or re-render.
-  const missing = (list) => list.filter((c) => !c.blob).length;
-  if (isSame && missing(cards) === missing(saved.cards)) return { deck: saved, error: null };
-
-  const deck = { id: next.id, topics: next.topics ?? [], cards };
   try { await d.save(deck); }
   catch (err) { console.warn('Bites: showing the new deck but could not save it', err); }
   return { deck, error: null };

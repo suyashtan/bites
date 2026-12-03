@@ -1,20 +1,26 @@
 import { useEffect, useState } from 'react';
+import { loadImage } from '../lib/storage.js';
 
-// Saved cards carry the image as a Blob (works offline); live cards use the remote URL.
-// Object URLs are created only while the card is near the screen and revoked after, so 200 cards don't pin 200 images.
-export function useCardImage(card, enabled) {
-  const [blobUrl, setBlobUrl] = useState(null);
+// The saved image if there is one (works offline), otherwise the remote URL while it is still downloading.
+// Images are read only while the card is near the screen and revoked after, so 500 cards don't pin 500 images.
+export function useCardImage(url, enabled) {
+  const [src, setSrc] = useState(null);
 
   useEffect(() => {
-    if (!enabled || !card.blob) {
-      setBlobUrl(null);
-      return undefined;
-    }
-    const url = URL.createObjectURL(card.blob);
-    setBlobUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [card, enabled]);
+    if (!enabled) return undefined;
+    let isCancelled = false;
+    let blobUrl = null;
+    loadImage(url).then((blob) => {
+      if (isCancelled) return;
+      if (blob) blobUrl = URL.createObjectURL(blob);
+      setSrc(blobUrl ?? url);
+    });
+    return () => {
+      isCancelled = true;
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      setSrc(null);
+    };
+  }, [url, enabled]);
 
-  if (!enabled) return null;
-  return card.blob ? blobUrl : card.image;
+  return src;
 }

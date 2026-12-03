@@ -5,7 +5,7 @@ import { useCardImage } from '../hooks/useCardImage.js';
 
 // `near` = close to the visible card. Far cards render an empty shell so a long deck stays light.
 export default function Card({ card, index, near, isOpen, onToggle }) {
-  const src = useCardImage(card, near);
+  const src = useCardImage(card.image, near);
   const [failedSrc, setFailedSrc] = useState(null);
 
   // The whole card is tappable; the button below is the keyboard and screen-reader way in.

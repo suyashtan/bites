@@ -16,9 +16,11 @@ npm run build && npm run preview   # production build + service worker at http:/
 
 ## Make next week's deck
 
-1. Open a Claude Code session in this folder and name your topics (default 40 cards).
-2. Claude writes `public/decks/current.json` with a **new `id`** (the date). Without a new id, phones keep the old deck.
-3. `npm run check-deck` confirms every source sentence is in its Wikipedia article and every image loads.
+1. Open a Claude Code session in this folder and name your topics (default 500 cards).
+2. Claude writes `public/decks/current.json` with a **new `id`** (the date). A new id starts you at card 1; cards
+   added to the end under the same id keep your place.
+3. `npm run check-deck` confirms every source sentence is in its Wikipedia article and every image loads
+   (about 20 minutes for 500 cards).
 4. Pushing to `main` publishes it. The app picks it up the next time you open it.
 
 Card fields: `id, topic, title` (exact article title), `hook` (max 140 characters), `more`, `evidence` (sentences copied
@@ -28,7 +30,8 @@ from the article), `image`, `url`.
 
 1. Open the site in **Safari**.
 2. Share, then **Add to Home Screen**.
-3. Open Bites from the Home Screen icon while online, so it can save the week's cards.
+3. Open Bites from the Home Screen icon on Wi-Fi and keep it on screen until the "Saving" counter disappears
+   (roughly 130 MB for 500 cards, estimated).
 
 ## How it's built
 

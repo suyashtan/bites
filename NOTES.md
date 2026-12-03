@@ -2,15 +2,14 @@
 
 Last updated: 2026-12-02 (night). Project lives in `C:\Users\suyas\bites` (copied out of a temporary session folder).
 
-## State: hook-card rewrite built on branch `feat/curated-hook-decks`, committed locally, NOT merged or pushed
-- Live site (`main`) still runs the old summary-card version: https://suyashtan.github.io/bites/ (repo suyashtan/bites, public).
-- New: weekly hand-written deck in `public/decks/current.json` (8 sample cards, id 2026-12-03). Spec and plan in `docs/superpowers/`.
-- Verified locally (`npm test` 16/16, build ok, `npm run check-deck` 8 OK; Playwright at 375x812 and 320x568): tap open/close, resume, offline reload with saved images, new deck id picked up on return, HTML response ignored, end card, no horizontal overflow.
-- NOT verified: live URL with the new version, a real iPhone, the no-saved-deck error screen.
+## State: 500-card support merged to `main`
+- Live: hook-card version with 8 sample cards, https://suyashtan.github.io/bites/ (repo suyashtan/bites, public).
+- Images saved one by one beside the feed (resume, cleanup, retries, "Saving n/total"), cards appended under the same deck id keep your place, check-deck shows progress and retries.
+- Verified locally: `npm test` 24/24, build ok, check-deck 8 OK; Playwright 402x874 with a fake 500-card deck (stand-in images): first card <1s, resume after reload (507 requests for 500), offline image at card 438, append at end and mid-deck, new week during a download.
+- NOT verified: 500 real Wikimedia images (throttling, ~129 MB estimate), iPhone storage limit/background behaviour.
 
 ## Next
-- User's yes to merge into `main` and push; check the live URL.
-- Ask the user for topics for the first full 40-card week (steps in README). Use a new `id` each time.
+- Topics come later from the user (default 500 cards, 960px images; user has an iPhone 16 Pro). Writing 500 is a large session; suggest writing 100 first and measuring usage, appending the rest under the same id.
 
 ## Remember
 - iOS: installed app storage is separate from Safari. Deleting the Home Screen icon deletes the saved deck.
